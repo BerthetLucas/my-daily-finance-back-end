@@ -10,7 +10,10 @@ export class IncomesService {
   ) {}
 
   async findOne(id: number) {
-    const income = await this.incomesRepository.findOneBy({ id });
+    const income = await this.incomesRepository.findOne({
+      where: { id },
+      relations: ['incomeType'],
+    });
     if (!income) {
       throw new NotFoundException('Income not found');
     }
@@ -18,7 +21,9 @@ export class IncomesService {
   }
 
   async findAll() {
-    const incomes = await this.incomesRepository.find();
+    const incomes = await this.incomesRepository.find({
+      relations: ['incomeType'],
+    });
     if (!incomes) {
       throw new NotFoundException('Incomes not found');
     }

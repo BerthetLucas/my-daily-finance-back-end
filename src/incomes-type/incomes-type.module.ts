@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { IncomesTypeService } from './incomes-type.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { IncomesType } from './incomes.entity';
+import { IncomesType } from './incomes-type.entity';
 import { IncomesTypeController } from './incomes-type.controller';
 
 @Module({

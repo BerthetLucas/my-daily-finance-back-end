@@ -5,7 +5,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { IncomesModule } from './incomes/incomes.module';
 import { Incomes } from './incomes/incomes.entity';
 import { IncomesTypeModule } from './incomes-type/incomes-type.module';
-import { IncomesType } from './incomes-type/incomes.entity';
+import { IncomesType } from './incomes-type/incomes-type.entity';
 
 @Module({
   imports: [

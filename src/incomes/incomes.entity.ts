@@ -1,4 +1,11 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  JoinColumn,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
+import { IncomesType } from '../incomes-type/incomes-type.entity';
 
 @Entity()
 export class Incomes {
@@ -8,6 +15,9 @@ export class Incomes {
   @Column()
   amount: number;
 
-  @Column()
-  type: string;
+  @ManyToOne(() => IncomesType, (incomesType) => incomesType.incomes, {
+    nullable: false,
+  })
+  @JoinColumn()
+  incomeType: IncomesType;
 }

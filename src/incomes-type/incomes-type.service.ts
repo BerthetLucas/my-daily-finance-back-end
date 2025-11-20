@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { IncomesType } from './incomes.entity';
+import { IncomesType } from './incomes-type.entity';
 import { Repository } from 'typeorm';
 
 @Injectable()
@@ -11,7 +11,10 @@ export class IncomesTypeService {
   ) {}
 
   async findOne(id: number) {
-    const incomesType = await this.incomesTypeRepository.findOneBy({ id });
+    const incomesType = await this.incomesTypeRepository.findOne({
+      where: { id },
+      relations: ['incomes'],
+    });
     if (!incomesType) {
       throw new NotFoundException('Incomes type not found');
     }
@@ -19,7 +22,9 @@ export class IncomesTypeService {
   }
 
   async findAll() {
-    const incomesTypes = await this.incomesTypeRepository.find();
+    const incomesTypes = await this.incomesTypeRepository.find({
+      relations: ['incomes'],
+    });
     if (!incomesTypes) {
       throw new NotFoundException('Incomes types not found');
     }

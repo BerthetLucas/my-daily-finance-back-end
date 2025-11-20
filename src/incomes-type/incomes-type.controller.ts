@@ -9,7 +9,7 @@ import {
   Param,
 } from '@nestjs/common';
 import { IncomesTypeService } from './incomes-type.service';
-import { IncomesType } from './incomes.entity';
+import { IncomesType } from './incomes-type.entity';
 
 @Controller('incomes-type')
 export class IncomesTypeController {
