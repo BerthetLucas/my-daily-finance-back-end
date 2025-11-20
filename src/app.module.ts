@@ -8,6 +8,7 @@ import { IncomesTypeModule } from './incomes-type/incomes-type.module';
 import { IncomesType } from './incomes-type/incomes-type.entity';
 import { ExpenseTypeModule } from './expense-type/expense-type.module';
 import { ExpenseType } from './expense-type/expense-type.entity';
+import { ExpenseModule } from './expense/expense.module';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { ExpenseType } from './expense-type/expense-type.entity';
     IncomesModule,
     IncomesTypeModule,
     ExpenseTypeModule,
+    ExpenseModule,
   ],
   controllers: [AppController],
   providers: [AppService],
