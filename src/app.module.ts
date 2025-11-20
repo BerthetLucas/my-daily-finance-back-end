@@ -4,6 +4,8 @@ import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { IncomesModule } from './incomes/incomes.module';
 import { Incomes } from './incomes/incomes.entity';
+import { IncomesTypeModule } from './incomes-type/incomes-type.module';
+import { IncomesType } from './incomes-type/incomes.entity';
 
 @Module({
   imports: [
@@ -14,10 +16,11 @@ import { Incomes } from './incomes/incomes.entity';
       username: 'root',
       password: 'root',
       database: 'mydailyfinance',
-      entities: [Incomes],
+      entities: [Incomes, IncomesType],
       synchronize: true,
     }),
     IncomesModule,
+    IncomesTypeModule,
   ],
   controllers: [AppController],
   providers: [AppService],
