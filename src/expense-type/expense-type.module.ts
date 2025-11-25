@@ -8,5 +8,6 @@ import { ExpenseTypeController } from './expense-type.controller';
   imports: [TypeOrmModule.forFeature([ExpenseType])],
   controllers: [ExpenseTypeController],
   providers: [ExpenseTypeService],
+  exports: [ExpenseTypeService],
 })
 export class ExpenseTypeModule {}

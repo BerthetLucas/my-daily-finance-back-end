@@ -9,6 +9,7 @@ import { IncomesType } from './incomes-type/incomes-type.entity';
 import { ExpenseTypeModule } from './expense-type/expense-type.module';
 import { ExpenseType } from './expense-type/expense-type.entity';
 import { ExpenseModule } from './expense/expense.module';
+import { Expense } from './expense/expense.entity';
 
 @Module({
   imports: [
@@ -19,7 +20,7 @@ import { ExpenseModule } from './expense/expense.module';
       username: 'root',
       password: 'root',
       database: 'mydailyfinance',
-      entities: [Incomes, IncomesType, ExpenseType],
+      entities: [Incomes, IncomesType, ExpenseType, Expense],
       synchronize: true,
     }),
     IncomesModule,
